@@ -1,0 +1,19 @@
+{
+  "defined": "2026-11-30 (Asia/Almaty, UTC+5) before the A6 re-run of both tracks. T1-T8 are the Practice #12 cases defined on 2026-11-26 before either implementation; T8 is extended to run the sequence twice (repeated operations); T9-T13 are new.",
+  "fixture": { "now": "09:00", "existingBookings": [{ "start": 600, "end": 660 }] },
+  "cases": [
+    { "id": "T1", "category": "Normal", "input": { "startTime": "11:30", "duration": "60", "isBlocked": false, "now": "09:00" }, "expected": { "available": true, "reasonCode": "available", "message": "Room 101 is available from 11:30 to 12:30 (60 min)." } },
+    { "id": "T2", "category": "Normal (rule AC3)", "input": { "startTime": "10:30", "duration": "60", "isBlocked": false, "now": "09:00" }, "expected": { "available": false, "reasonCode": "overlap", "message": "Requested interval 10:30–11:30 overlaps an existing booking 10:00–11:00." } },
+    { "id": "T3", "category": "Normal (rule AC4)", "input": { "startTime": "11:30", "duration": "60", "isBlocked": true, "now": "09:00" }, "expected": { "available": false, "reasonCode": "blocked", "message": "Room 101 is blocked and unavailable for any booking." } },
+    { "id": "T4", "category": "Boundary (lower)", "input": { "startTime": "11:30", "duration": "0", "isBlocked": false, "now": "09:00" }, "expected": { "available": false, "reasonCode": "invalid_duration", "message": "Duration must be greater than 0 minutes." } },
+    { "id": "T5", "category": "Boundary (upper+1)", "input": { "startTime": "11:30", "duration": "121", "isBlocked": false, "now": "09:00" }, "expected": { "available": false, "reasonCode": "duration_too_long", "message": "Duration must be at most 120 minutes (requested 121)." } },
+    { "id": "T6", "category": "Invalid input (AC1)", "input": { "startTime": "08:30", "duration": "60", "isBlocked": false, "now": "09:00" }, "expected": { "available": false, "reasonCode": "past_start", "message": "Start time 08:30 must be after the current time 09:00." } },
+    { "id": "T7", "category": "Boundary (touching)", "input": { "startTime": "11:00", "duration": "60", "isBlocked": false, "now": "09:00" }, "expected": { "available": true, "reasonCode": "available", "message": "Room 101 is available from 11:00 to 12:00 (60 min)." } },
+    { "id": "T8", "category": "Repeated operations", "repeat": ["T1","T2","T3","T4","T5","T6","T7"], "rounds": 2, "expected": "Both rounds return exactly the T1-T7 expected results and existingBookings stays [{start:600,end:660}]" },
+    { "id": "T9", "category": "Boundary (upper)", "input": { "startTime": "11:30", "duration": "120", "isBlocked": false, "now": "09:00" }, "expected": { "available": true, "reasonCode": "available", "message": "Room 101 is available from 11:30 to 13:30 (120 min)." } },
+    { "id": "T10", "category": "Invalid input / error feedback", "input": { "startTime": "11:30", "duration": "abc", "isBlocked": false, "now": "09:00" }, "expected": { "available": false, "reasonCode": "invalid_duration", "message": "Duration must be a whole number of minutes." } },
+    { "id": "T11", "category": "Invalid input / error feedback", "input": { "startTime": "25:00", "duration": "60", "isBlocked": false, "now": "09:00" }, "expected": { "available": false, "reasonCode": "invalid_start", "message": "Start time must be HH:MM or an integer number of minutes from midnight." } },
+    { "id": "T12", "category": "Failure handling (missing value)", "input": { "startTime": "11:30", "duration": "60", "isBlocked": false, "now": "" }, "expected": { "available": false, "reasonCode": "invalid_now", "message": "Please enter a value for Reference current time." } },
+    { "id": "T13", "category": "Boundary (end of day)", "input": { "startTime": "23:30", "duration": "60", "isBlocked": false, "now": "09:00" }, "expected": { "available": false, "reasonCode": "invalid_range", "message": "Start time 23:30 plus duration 60 minutes extends past 24:00." } }
+  ]
+}
