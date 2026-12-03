@@ -106,7 +106,7 @@ export function parseDuration(
     return {
       ok: false,
       reasonCode: 'duration_too_long',
-      message: `Duration must be at most 120 minutes (requested ${duration}).`,
+      message: `Duration must be at most 120 minutes; you entered ${duration}. Please choose 120 minutes or less.`,
     };
   }
   return { ok: true, duration };
