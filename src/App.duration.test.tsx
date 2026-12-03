@@ -37,4 +37,18 @@ describe('Issue #2: UI regression for duration feedback', () => {
     check('11:30', '121');
     expect(EXISTING_BOOKINGS).toEqual([{ start: 600, end: 660 }]);
   });
+
+  it('U4: blocked room + 121 minutes still shows duration_too_long because validation runs before the blocked-room check', () => {
+    render(<App />);
+    fireEvent.change(screen.getByLabelText('Start time'), { target: { value: '11:30' } });
+    fireEvent.change(screen.getByLabelText('Duration (minutes)'), { target: { value: '121' } });
+    fireEvent.click(screen.getByLabelText('Room blocked'));
+    fireEvent.click(screen.getByRole('button', { name: /check availability/i }));
+    const badge = screen.getByTestId('status-badge');
+    expect(within(badge).getByText('Validation Error')).toBeTruthy();
+    expect(screen.getByTestId('reason-code').textContent).toBe('reason code: duration_too_long');
+    expect(screen.getByTestId('message').textContent).toBe(
+      'Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less.'
+    );
+  });
 });

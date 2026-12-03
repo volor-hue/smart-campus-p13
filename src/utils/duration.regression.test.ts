@@ -89,6 +89,7 @@ describe('Issue #2: retest of unchanged booking decisions (AC3, AC4, AC5)', () =
       ['10:30', '60', false],
       ['11:30', '60', true],
       ['11:00', '60', false],
+      ['11:30', '121', true],
     ];
     for (const [start, duration, blocked] of inputs) {
       run(start, duration, blocked, bookings);
@@ -96,5 +97,15 @@ describe('Issue #2: retest of unchanged booking decisions (AC3, AC4, AC5)', () =
     expect(bookings).toHaveLength(1);
     expect(bookings[0]).toBe(first);
     expect(bookings).toEqual([{ start: 600, end: 660 }]);
+  });
+
+  it('R8: blocked room + duration 121 -> duration_too_long because validation runs before the blocked-room check', () => {
+    const result = run('11:30', '121', true);
+    expect(result).toEqual({
+      available: false,
+      reasonCode: 'duration_too_long',
+      message: NEW_121_MESSAGE,
+    });
+    expect(result.reasonCode).not.toBe('blocked');
   });
 });
