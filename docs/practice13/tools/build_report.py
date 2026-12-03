@@ -201,7 +201,7 @@ background-agent safeguards, safe merge. Project: Smart Campus Room Availability
 <tr><th>Instructor</th><td>B. Azimkhanov (b.azimkhanov@kbtu.kz)</td></tr>
 <tr><th>AI tool, version, model</th><td>Grok Bot v4.7 (assistant for terminal work and the simulated read-only AI review)</td></tr>
 <tr><th>Repository</th><td>{repo_name}<br>{repo_url}</td></tr>
-<tr><th>Live demo (publish option)</th><td>{val('LIVE_DEMO_URL', 'LIVE_DEMO_URL', link=True) if CFG.get('LIVE_DEMO_URL') else 'Not published for this practice: no live demo URL. The app runs locally (npm ci, npm run dev) and the source, tests and evidence are in the public repository.'}</td></tr>
+<tr><th>Live demo (publish option)</th><td>{val('LIVE_DEMO_URL', 'LIVE_DEMO_URL', link=True) if CFG.get('LIVE_DEMO_URL') else 'Not published for this practice: no live demo URL. The app runs locally (npm ci, npm run dev) and the source, tests and evidence are in the public repository.'}{('<br>GitHub Pages branch <code>gh-pages</code>, commit ' + remote('GH_PAGES_SHA') + '. Static build of merged main c5bc29b; no GitHub Actions workflow.') if CFG.get('LIVE_DEMO_URL') else ''}</td></tr>
 <tr><th>Feature branch</th><td><code>fix/duration-feedback</code> → <code>main</code></td></tr>
 <tr><th>Pull request</th><td>#{val('PR_NUMBER')} {val('PR_URL', link=True)}</td></tr>
 <tr><th>Baseline commit (main)</th><td><code>{LOCAL['baseline']}</code> (local); on GitHub: {remote('REMOTE_BASELINE_SHA')}</td></tr>
@@ -231,7 +231,7 @@ checklist = [
  ('Class time and day of the week', 'Cover page: Thursday 14:00–16:50'),
  ('Group members (2–5), roles, links to PRs and commits', 'Section 1 table'),
  ('AI tool name, version, model', 'Cover page and Section 11: Grok Bot v4.7'),
- ('Project link (live demo) and public repository with source, report, screenshots', 'Cover page: repository link; live demo not published (stated on the cover)'),
+ ('Project link (live demo) and public repository with source, report, screenshots', 'Cover page: repository and live demo links'),
  ('Repository name and baseline/final commit references', 'Cover page, Sections 2 and 10'),
  ('Two issues with owners and acceptance criteria', 'Section 3'),
  ('Feature branch, PR description and human review evidence', 'Sections 4, 6, 7'),
@@ -299,7 +299,7 @@ page('5. Task 04: Tests and test table', f'''
 <tr><th>New tests on the baseline source</th><td>{S['issue2_tests_on_baseline_source']['passed']} passed, {S['issue2_tests_on_baseline_source']['failed']} failed ({', '.join(S['issue2_tests_on_baseline_source']['failing_ids'])}): they fail only on the old message, as intended</td></tr>
 <tr><th>Failures</th><td>None on main or on the branch. The 4 failures above (R3, R8, U1, U4) are the intended baseline check: they fail only on the old message.</td></tr></table>
 <h3>Test table (expected vs observed)</h3>
-<p class="small">Observed values were captured by running the real code on each commit (evidence/observed_*.json) and from the UI with headless Chrome (evidence/ui_observed_*.json). Pass/fail comes from Vitest. “main” = the Issue #2 tests run against the baseline source.</p>
+<p class="small">Observed values were captured by running the real code on each commit (evidence/observed_*.json) and from the UI with headless Chrome (evidence/ui_observed_*.json, ui_observed_live_demo.json). Pass/fail comes from Vitest. “main” = the Issue #2 tests run against the baseline source.</p>
 <table class="tt"><thead><tr><th>ID</th><th>Input</th><th>Expected</th><th>Observed on main</th><th>Observed on branch</th><th>main</th><th>branch</th></tr></thead><tbody>{trow}</tbody></table>
 <h3>Branch run after the review follow-up (excerpt of evidence/branch_vitest_after_review.txt)</h3>{pre(vitest_lines(EV / 'branch_vitest_after_review.txt'), 'small')}
 <h3>Regression tests against the baseline source (excerpt)</h3>{pre(chr(10).join(l for l in (EV / 'regression_tests_on_baseline_after_review.txt').read_text().splitlines() if re.search(r'^#|✓|×|Expected:|Received:|Tests ', l)), 'small')}
@@ -317,6 +317,10 @@ page('6. Task 05: Pull request', f'''
 <h3>PR description</h3><div class="prbox">{md(pr_txt)}</div>''')
 page('6b. Before / after screenshots of the 121-minute validation message', screens + '<p class="small">Captured with headless Google Chrome (Playwright) from <code>vite preview</code> builds of each commit on 127.0.0.1 (tools/capture.mjs). Inputs: start 11:30, duration 121, reference time 09:00, room not blocked. Desktop shots are cropped to the app card (1280×860 originals, uncropped, are in Practice13_Screenshots_Lashbayev_24B031863.pdf).</p>', 'shots')
 page('6c. After: boundary checks in the UI', '<div class="pair side">' + img(crop('after_120_desktop'), 'AFTER: 120 minutes is still Available (11:30–13:30)') + img(crop('after_0_desktop'), 'AFTER: 0 minutes is still invalid_duration') + '</div>' , 'shots')
+live_shots = '<div class="pair side">' + img(crop('live_demo_121_desktop'), 'LIVE DEMO: 121 min, desktop — same new message') + img(crop('live_demo_120_desktop'), 'LIVE DEMO: 120 min is still Available (11:30–13:30)') + '</div>'
+live_shots += '<div class="pair mob">' + img(SC / 'live_demo_121_mobile.png', 'LIVE DEMO: 121 min, mobile 390 px', 'shot m') + '</div>'
+live_shots += '<p class="small">Captured with headless Google Chrome (Playwright) from the published site ' + val("LIVE_DEMO_URL", link=True) + ' on 3 Dec 2026. Inputs: start 11:30, duration 121 or 120, reference time 09:00, room not blocked. The 121-minute message is exactly the #1 wording. Pages source: branch <code>gh-pages</code>, commit ' + remote("GH_PAGES_SHA") + ' (static Vite build of merged main c5bc29b; no Actions workflow).</p>'
+page('6e. Live demo on GitHub Pages', live_shots, 'shots')
 page('6d. Final GitHub evidence: merged pull request', cfg_img('PR_CONVERSATION_SCREENSHOT', 'PR #3, Merged, 3 commits into main (https://github.com/volor-hue/smart-campus-p13/pull/3)') + ''.join(
     (img(gh(_x['path']), E(_x['caption'])) if Path(_x['path']).exists() else '<div class="phbox">' + ph(Path(_x['path']).name) + '<br>' + E(_x['caption']) + ': screenshot missing.</div>')
     for _x in (CFG.get('EXTRA_SCREENSHOTS') or [])), 'shots')
@@ -439,7 +443,10 @@ shots = [('before_121_desktop', 'BEFORE (main 8b506c9): duration 121, desktop. M
          ('after_121_desktop', 'AFTER (fix/duration-feedback bfa0f05): duration 121, desktop. Message: “Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less.”'),
          ('after_121_mobile', 'AFTER (fix/duration-feedback bfa0f05): duration 121, mobile 390 px'),
          ('after_120_desktop', 'AFTER: duration 120 is still Available (11:30–13:30)'),
-         ('after_0_desktop', 'AFTER: duration 0 is still invalid_duration')]
+         ('after_0_desktop', 'AFTER: duration 0 is still invalid_duration'),
+         ('live_demo_121_desktop', 'LIVE DEMO (https://volor-hue.github.io/smart-campus-p13/): duration 121, desktop. New message confirmed.'),
+         ('live_demo_121_mobile', 'LIVE DEMO: duration 121, mobile 390 px'),
+         ('live_demo_120_desktop', 'LIVE DEMO: duration 120 is still Available (11:30–13:30)')]
 for key, cap in [('ISSUE_BOARD_SCREENSHOT', 'Issue list / board'), ('PR_CONVERSATION_SCREENSHOT', 'PR conversation'), ('FINAL_HISTORY_SCREENSHOT', 'Final commit history')]:
     if CFG.get(key) and Path(CFG[key]).exists():
         shots.append((CFG[key], {'ISSUE_BOARD_SCREENSHOT': 'Issues list after the merge: #1 and #2 closed, #4 open', 'PR_CONVERSATION_SCREENSHOT': 'PR #3 merged, 3 commits into main (/pull/3)', 'FINAL_HISTORY_SCREENSHOT': 'Commit history of main: merge commit c5bc29b on top (/commits/main)'}[key]))

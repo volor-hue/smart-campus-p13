@@ -17,4 +17,6 @@ Repository: https://github.com/volor-hue/smart-campus-p13 · PR #3 (merged): htt
 - `screens/`: PNG screenshots used in the PDFs
 - `tools/`: scripts and config that build the report from the evidence (`build_report.py`, `report_config.json`)
 
-Group: 24B031863 Lashbayev Nurbek (author), 23B030393 Saparbek Bekzat (reviewer, @Bekzat707). Live demo: not published.
+Live demo: https://volor-hue.github.io/smart-campus-p13/ (GitHub Pages, branch gh-pages, commit 7c36fcfe2001494203b270c581e2154064601837).
+
+Group: 24B031863 Lashbayev Nurbek (author), 23B030393 Saparbek Bekzat (reviewer, @Bekzat707).

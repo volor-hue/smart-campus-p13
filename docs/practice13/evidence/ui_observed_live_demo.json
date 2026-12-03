@@ -1,0 +1,27 @@
+{
+  "capturedAt": "2026-12-03T12:17:01.337Z",
+  "url": "https://volor-hue.github.io/smart-campus-p13/",
+  "observed": {
+    "live_demo_121_desktop": {
+      "http": 200,
+      "start": "11:30",
+      "duration": "121",
+      "reason": "reason code: duration_too_long",
+      "message": "Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less."
+    },
+    "live_demo_121_mobile": {
+      "http": 200,
+      "start": "11:30",
+      "duration": "121",
+      "reason": "reason code: duration_too_long",
+      "message": "Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less."
+    },
+    "live_demo_120_desktop": {
+      "http": 200,
+      "start": "11:30",
+      "duration": "120",
+      "reason": "reason code: available",
+      "message": "Room 101 is available from 11:30 to 13:30 (120 min)."
+    }
+  }
+}

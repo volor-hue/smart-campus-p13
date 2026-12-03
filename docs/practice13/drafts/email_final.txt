@@ -1,0 +1,51 @@
+To: b.azimkhanov@kbtu.kz
+Cc: [FILL IN: Saparbek Bekzat's KBTU email]
+Subject: AI-Driven Software Engineering Practice #14, Lashbayev Nurbek, 24B031863
+
+Dear Professor Azimkhanov,
+
+Please find my submission for Practice #13 (Team Workflow and Collaboration: Git, issue tracking and code review).
+
+- Full name and ID: Lashbayev Nurbek, 24B031863
+- Class time and day: Thursday, 14:00–16:50
+
+Members of the team (ID, full name, role (contribution), links to the reviewed PR and commits):
+- 24B031863, Lashbayev Nurbek, author (issues #1 and #2, fix and tests, answers to the review), PR #3: https://github.com/volor-hue/smart-campus-p13/pull/3, commits: https://github.com/volor-hue/smart-campus-p13/commit/32a0205b53f559e7993e9dfcfc763624fecca7f9 , https://github.com/volor-hue/smart-campus-p13/commit/bfa0f05ccef144de1f550fd792f29d27578f6038 , https://github.com/volor-hue/smart-campus-p13/commit/8956e1bb9fbc2bf204e7e3ef0657ec7e3f04844b
+- 23B030393, Saparbek Bekzat, reviewer (human code review of PR #3, approved twice), review: https://github.com/volor-hue/smart-campus-p13/pull/3#pullrequestreview-6168852923 and https://github.com/volor-hue/smart-campus-p13/pull/3#pullrequestreview-6169164703
+
+AI tool name, version, model: Grok Bot v4.7 (AI assistant; also used as the simulated read-only AI reviewer).
+
+Project link (live demo): https://volor-hue.github.io/smart-campus-p13/
+(GitHub Pages, branch gh-pages, commit 7c36fcfe2001494203b270c581e2154064601837; static build of the merged main c5bc29b, no GitHub Actions workflow.)
+
+Public repository (all source code, report, screenshots): https://github.com/volor-hue/smart-campus-p13
+Repository name: smart-campus-p13
+Report files in the repository:
+- https://github.com/volor-hue/smart-campus-p13/blob/main/docs/practice13/Practice13_Report_Lashbayev_24B031863.pdf
+- https://github.com/volor-hue/smart-campus-p13/blob/main/docs/practice13/Practice13_Screenshots_Lashbayev_24B031863.pdf
+(all files are under docs/practice13/; they were added by docs-only commits after the merge, the latest of which will be recorded after this update)
+
+Baseline commit (main): 8b506c97e2ec3955856f2ed476f4ff18fce63efc
+Final commit (merge of PR #3 into main): c5bc29b3ac518868dedd12851432279008234616
+Issues: #1 https://github.com/volor-hue/smart-campus-p13/issues/1 (closed), #2 https://github.com/volor-hue/smart-campus-p13/issues/2 (closed), follow-up #4 https://github.com/volor-hue/smart-campus-p13/issues/4 (open)
+Pull request: #3 https://github.com/volor-hue/smart-campus-p13/pull/3 (merged after human approval)
+Tests: 94/94 passed on the final main; typecheck, lint and build pass.
+
+Attached (PDF only; no ZIP, no WinRAR, no OneDrive link):
+1) Practice13_Report_Lashbayev_24B031863.pdf
+2) Practice13_Screenshots_Lashbayev_24B031863.pdf
+
+The report contains:
+- Repository name and baseline/final commit references
+- Two issues with owners and acceptance criteria
+- Feature branch, PR description and human review evidence (comments, replies, both approvals, merge)
+- Test table with expected and observed results
+- Live demo link and screenshots of the 121-minute message on the published site
+- AI review log and background-agent safeguards plan
+- Short reflection: what collaboration prevented or improved
+
+Completed by: 24B031863 Lashbayev Nurbek
+
+Kind regards,
+Lashbayev Nurbek
+24B031863

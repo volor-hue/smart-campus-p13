@@ -50,6 +50,7 @@ Booking logic, the 1–120 limit, validation order and the fictional booking dat
 ## Screenshots
 - Before (main): `screens/before_121_desktop.png`, `screens/before_121_mobile.png`
 - After (branch): `screens/after_121_desktop.png`, `screens/after_121_mobile.png`, plus `after_120_desktop.png`, `after_0_desktop.png`
+- Live demo: https://volor-hue.github.io/smart-campus-p13/ (`screens/live_demo_121_desktop.png`, `live_demo_121_mobile.png`, `live_demo_120_desktop.png`). GitHub Pages from branch `gh-pages`, commit 7c36fcfe2001494203b270c581e2154064601837.
 
 ## Review follow-up
 - @Bekzat707 approved PR #3 on 2026-12-03 (https://github.com/volor-hue/smart-campus-p13/pull/3#pullrequestreview-6168852923).

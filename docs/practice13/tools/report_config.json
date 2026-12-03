@@ -2,7 +2,7 @@
   "_help": "Fill GitHub/review fields after pushing. null or \"\" = rendered as a red PLACEHOLDER box. Never put guessed values here.",
   "REPO_NAME": "smart-campus-p13",
   "REPO_URL": "https://github.com/volor-hue/smart-campus-p13",
-  "LIVE_DEMO_URL": null,
+  "LIVE_DEMO_URL": "https://volor-hue.github.io/smart-campus-p13/",
   "ISSUE1_NUMBER": 1,
   "ISSUE1_URL": "https://github.com/volor-hue/smart-campus-p13/issues/1",
   "ISSUE2_NUMBER": 2,
@@ -140,5 +140,6 @@
       "path": "/workspace/p13/screens/github_network_graph.png",
       "caption": "Network graph: branch fix/duration-feedback merged into main (https://github.com/volor-hue/smart-campus-p13/network)"
     }
-  ]
+  ],
+  "GH_PAGES_SHA": "7c36fcfe2001494203b270c581e2154064601837"
 }
