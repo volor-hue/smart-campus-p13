@@ -54,7 +54,7 @@ describe('P12 shared contract T1–T8 (defined before implementation)', () => {
     const result = run('11:30', 121, false);
     expect(result.available).toBe(false);
     expect(result.reasonCode).toBe('duration_too_long');
-    expect(result.message).toBe('Duration must be at most 120 minutes (requested 121).');
+    expect(result.message).toBe('Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less.');
   });
 
   it('T6: past start 08:30 with now=09:00 -> Validation error (past_start)', () => {
