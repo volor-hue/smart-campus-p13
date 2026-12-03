@@ -1,0 +1,90 @@
+{"ref":"fix/duration-feedback","commit":"bfa0f05ccef144de1f550fd792f29d27578f6038","observed":
+{
+  "bookingsAfter": [
+    {
+      "start": 600,
+      "end": 660
+    }
+  ],
+  "results": {
+    "R1": {
+      "input": {
+        "startTime": "11:30",
+        "duration": "0",
+        "isBlocked": false,
+        "now": "09:00"
+      },
+      "output": {
+        "available": false,
+        "reasonCode": "invalid_duration",
+        "message": "Duration must be greater than 0 minutes."
+      }
+    },
+    "R2": {
+      "input": {
+        "startTime": "11:30",
+        "duration": "120",
+        "isBlocked": false,
+        "now": "09:00"
+      },
+      "output": {
+        "available": true,
+        "reasonCode": "available",
+        "message": "Room 101 is available from 11:30 to 13:30 (120 min)."
+      }
+    },
+    "R3": {
+      "input": {
+        "startTime": "11:30",
+        "duration": "121",
+        "isBlocked": false,
+        "now": "09:00"
+      },
+      "output": {
+        "available": false,
+        "reasonCode": "duration_too_long",
+        "message": "Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less."
+      }
+    },
+    "R4": {
+      "input": {
+        "startTime": "10:30",
+        "duration": "60",
+        "isBlocked": false,
+        "now": "09:00"
+      },
+      "output": {
+        "available": false,
+        "reasonCode": "overlap",
+        "message": "Requested interval 10:30–11:30 overlaps an existing booking 10:00–11:00."
+      }
+    },
+    "R5": {
+      "input": {
+        "startTime": "11:30",
+        "duration": "60",
+        "isBlocked": true,
+        "now": "09:00"
+      },
+      "output": {
+        "available": false,
+        "reasonCode": "blocked",
+        "message": "Room 101 is blocked and unavailable for any booking."
+      }
+    },
+    "R6": {
+      "input": {
+        "startTime": "11:00",
+        "duration": "60",
+        "isBlocked": false,
+        "now": "09:00"
+      },
+      "output": {
+        "available": true,
+        "reasonCode": "available",
+        "message": "Room 101 is available from 11:00 to 12:00 (60 min)."
+      }
+    }
+  }
+}
+}

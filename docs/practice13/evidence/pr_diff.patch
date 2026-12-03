@@ -1,0 +1,216 @@
+diff --git a/src/App.duration.test.tsx b/src/App.duration.test.tsx
+new file mode 100644
+index 0000000..f54abdb
+--- /dev/null
++++ b/src/App.duration.test.tsx
+@@ -0,0 +1,54 @@
++// @vitest-environment jsdom
++// Practice #13, Issue #2: UI regression for the 121-minute validation message.
++import { afterEach, describe, expect, it } from 'vitest';
++import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
++import App from './App';
++import { EXISTING_BOOKINGS } from '@/data/fixtures';
++
++afterEach(cleanup);
++
++function check(start: string, duration: string) {
++  render(<App />);
++  fireEvent.change(screen.getByLabelText('Start time'), { target: { value: start } });
++  fireEvent.change(screen.getByLabelText('Duration (minutes)'), { target: { value: duration } });
++  fireEvent.click(screen.getByRole('button', { name: /check availability/i }));
++}
++
++describe('Issue #2: UI regression for duration feedback', () => {
++  it('U1: 121 minutes shows a Validation Error with the specific message', () => {
++    check('11:30', '121');
++    const badge = screen.getByTestId('status-badge');
++    expect(within(badge).getByText('Validation Error')).toBeTruthy();
++    expect(screen.getByTestId('reason-code').textContent).toBe('reason code: duration_too_long');
++    expect(screen.getByTestId('message').textContent).toBe(
++      'Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less.'
++    );
++  });
++
++  it('U2: 120 minutes is still Available', () => {
++    check('11:30', '120');
++    expect(within(screen.getByTestId('status-badge')).getByText('Available')).toBeTruthy();
++    expect(screen.getByTestId('message').textContent).toBe(
++      'Room 101 is available from 11:30 to 13:30 (120 min).'
++    );
++  });
++
++  it('U3: the fictional booking fixture is unchanged after the UI checks', () => {
++    check('11:30', '121');
++    expect(EXISTING_BOOKINGS).toEqual([{ start: 600, end: 660 }]);
++  });
++
++  it('U4: blocked room + 121 minutes still shows duration_too_long because validation runs before the blocked-room check', () => {
++    render(<App />);
++    fireEvent.change(screen.getByLabelText('Start time'), { target: { value: '11:30' } });
++    fireEvent.change(screen.getByLabelText('Duration (minutes)'), { target: { value: '121' } });
++    fireEvent.click(screen.getByLabelText('Room blocked'));
++    fireEvent.click(screen.getByRole('button', { name: /check availability/i }));
++    const badge = screen.getByTestId('status-badge');
++    expect(within(badge).getByText('Validation Error')).toBeTruthy();
++    expect(screen.getByTestId('reason-code').textContent).toBe('reason code: duration_too_long');
++    expect(screen.getByTestId('message').textContent).toBe(
++      'Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less.'
++    );
++  });
++});
+diff --git a/src/utils/common_cases.json b/src/utils/common_cases.json
+index 360aa19..c6564d1 100644
+--- a/src/utils/common_cases.json
++++ b/src/utils/common_cases.json
+@@ -6,7 +6,7 @@
+     { "id": "T2", "category": "Normal (rule AC3)", "input": { "startTime": "10:30", "duration": "60", "isBlocked": false, "now": "09:00" }, "expected": { "available": false, "reasonCode": "overlap", "message": "Requested interval 10:30–11:30 overlaps an existing booking 10:00–11:00." } },
+     { "id": "T3", "category": "Normal (rule AC4)", "input": { "startTime": "11:30", "duration": "60", "isBlocked": true, "now": "09:00" }, "expected": { "available": false, "reasonCode": "blocked", "message": "Room 101 is blocked and unavailable for any booking." } },
+     { "id": "T4", "category": "Boundary (lower)", "input": { "startTime": "11:30", "duration": "0", "isBlocked": false, "now": "09:00" }, "expected": { "available": false, "reasonCode": "invalid_duration", "message": "Duration must be greater than 0 minutes." } },
+-    { "id": "T5", "category": "Boundary (upper+1)", "input": { "startTime": "11:30", "duration": "121", "isBlocked": false, "now": "09:00" }, "expected": { "available": false, "reasonCode": "duration_too_long", "message": "Duration must be at most 120 minutes (requested 121)." } },
++    { "id": "T5", "category": "Boundary (upper+1)", "input": { "startTime": "11:30", "duration": "121", "isBlocked": false, "now": "09:00" }, "expected": { "available": false, "reasonCode": "duration_too_long", "message": "Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less." } },
+     { "id": "T6", "category": "Invalid input (AC1)", "input": { "startTime": "08:30", "duration": "60", "isBlocked": false, "now": "09:00" }, "expected": { "available": false, "reasonCode": "past_start", "message": "Start time 08:30 must be after the current time 09:00." } },
+     { "id": "T7", "category": "Boundary (touching)", "input": { "startTime": "11:00", "duration": "60", "isBlocked": false, "now": "09:00" }, "expected": { "available": true, "reasonCode": "available", "message": "Room 101 is available from 11:00 to 12:00 (60 min)." } },
+     { "id": "T8", "category": "Repeated operations", "repeat": ["T1","T2","T3","T4","T5","T6","T7"], "rounds": 2, "expected": "Both rounds return exactly the T1-T7 expected results and existingBookings stays [{start:600,end:660}]" },
+diff --git a/src/utils/contract.test.ts b/src/utils/contract.test.ts
+index 696656f..c3e7e63 100644
+--- a/src/utils/contract.test.ts
++++ b/src/utils/contract.test.ts
+@@ -54,7 +54,7 @@ describe('P12 shared contract T1–T8 (defined before implementation)', () => {
+     const result = run('11:30', 121, false);
+     expect(result.available).toBe(false);
+     expect(result.reasonCode).toBe('duration_too_long');
+-    expect(result.message).toBe('Duration must be at most 120 minutes (requested 121).');
++    expect(result.message).toBe('Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less.');
+   });
+ 
+   it('T6: past start 08:30 with now=09:00 -> Validation error (past_start)', () => {
+diff --git a/src/utils/duration.regression.test.ts b/src/utils/duration.regression.test.ts
+new file mode 100644
+index 0000000..45b06e9
+--- /dev/null
++++ b/src/utils/duration.regression.test.ts
+@@ -0,0 +1,111 @@
++// Practice #13, Issue #2: regression tests for the duration boundary (0, 120, 121 minutes)
++// plus a retest of overlap, blocked room, adjacent interval and unchanged bookings.
++// Fictional data only: Room 101, existing booking 10:00-11:00, reference time 09:00.
++import { describe, expect, it } from 'vitest';
++import { checkAvailability } from './availability';
++import type { Booking } from './validation';
++
++const NOW = '09:00';
++const NEW_121_MESSAGE =
++  'Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less.';
++
++function freshBookings(): Booking[] {
++  return Object.freeze([Object.freeze({ start: 600, end: 660 })]) as Booking[];
++}
++
++function run(startTime: string, duration: string, isBlocked = false, bookings = freshBookings()) {
++  return checkAvailability({ startTime, duration, isBlocked, existingBookings: bookings, now: NOW });
++}
++
++describe('Issue #2: duration boundary regression (AC2, AC6)', () => {
++  it('R1: duration 0 -> invalid_duration with a clear message', () => {
++    expect(run('11:30', '0')).toEqual({
++      available: false,
++      reasonCode: 'invalid_duration',
++      message: 'Duration must be greater than 0 minutes.',
++    });
++  });
++
++  it('R2: duration 120 (upper boundary) -> available 11:30-13:30', () => {
++    expect(run('11:30', '120')).toEqual({
++      available: true,
++      reasonCode: 'available',
++      message: 'Room 101 is available from 11:30 to 13:30 (120 min).',
++    });
++  });
++
++  it('R3: duration 121 -> duration_too_long with the new specific message (Issue #1)', () => {
++    const result = run('11:30', '121');
++    expect(result).toEqual({ available: false, reasonCode: 'duration_too_long', message: NEW_121_MESSAGE });
++    expect(result.message).toContain('120 minutes');
++    expect(result.message).toContain('you entered 121');
++    expect(result.message).not.toContain('(requested');
++  });
++
++  it('R3b: duration 121 passed as a number gives the same result as the string "121"', () => {
++    const asNumber = checkAvailability({
++      startTime: '11:30',
++      duration: 121,
++      isBlocked: false,
++      existingBookings: freshBookings(),
++      now: NOW,
++    });
++    expect(asNumber).toEqual(run('11:30', '121'));
++  });
++});
++
++describe('Issue #2: retest of unchanged booking decisions (AC3, AC4, AC5)', () => {
++  it('R4: overlap 10:30 for 60 minutes -> unavailable (overlap)', () => {
++    expect(run('10:30', '60')).toEqual({
++      available: false,
++      reasonCode: 'overlap',
++      message: 'Requested interval 10:30–11:30 overlaps an existing booking 10:00–11:00.',
++    });
++  });
++
++  it('R5: blocked room 11:30 for 60 minutes -> unavailable (blocked)', () => {
++    expect(run('11:30', '60', true)).toEqual({
++      available: false,
++      reasonCode: 'blocked',
++      message: 'Room 101 is blocked and unavailable for any booking.',
++    });
++  });
++
++  it('R6: adjacent 11:00 for 60 minutes (touches 10:00-11:00) -> available', () => {
++    expect(run('11:00', '60')).toEqual({
++      available: true,
++      reasonCode: 'available',
++      message: 'Room 101 is available from 11:00 to 12:00 (60 min).',
++    });
++  });
++
++  it('R7: bookings stay unchanged after every check above', () => {
++    const bookings = freshBookings();
++    const first = bookings[0];
++    const inputs: Array<[string, string, boolean]> = [
++      ['11:30', '0', false],
++      ['11:30', '120', false],
++      ['11:30', '121', false],
++      ['10:30', '60', false],
++      ['11:30', '60', true],
++      ['11:00', '60', false],
++      ['11:30', '121', true],
++    ];
++    for (const [start, duration, blocked] of inputs) {
++      run(start, duration, blocked, bookings);
++    }
++    expect(bookings).toHaveLength(1);
++    expect(bookings[0]).toBe(first);
++    expect(bookings).toEqual([{ start: 600, end: 660 }]);
++  });
++
++  it('R8: blocked room + duration 121 -> duration_too_long because validation runs before the blocked-room check', () => {
++    const result = run('11:30', '121', true);
++    expect(result).toEqual({
++      available: false,
++      reasonCode: 'duration_too_long',
++      message: NEW_121_MESSAGE,
++    });
++    expect(result.reasonCode).not.toBe('blocked');
++  });
++});
+diff --git a/src/utils/validation.ts b/src/utils/validation.ts
+index b416bbd..91a50ab 100644
+--- a/src/utils/validation.ts
++++ b/src/utils/validation.ts
+@@ -106,7 +106,7 @@ export function parseDuration(
+     return {
+       ok: false,
+       reasonCode: 'duration_too_long',
+-      message: `Duration must be at most 120 minutes (requested ${duration}).`,
++      message: `Duration must be at most 120 minutes; you entered ${duration}. Please choose 120 minutes or less.`,
+     };
+   }
+   return { ok: true, duration };

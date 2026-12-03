@@ -1,0 +1,18 @@
+{
+  "capturedAt": "2026-12-03T10:03:24.014Z",
+  "url": "http://127.0.0.1:4313/",
+  "observed": {
+    "before_121_desktop": {
+      "start": "11:30",
+      "duration": "121",
+      "reason": "reason code: duration_too_long",
+      "message": "Duration must be at most 120 minutes (requested 121)."
+    },
+    "before_121_mobile": {
+      "start": "11:30",
+      "duration": "121",
+      "reason": "reason code: duration_too_long",
+      "message": "Duration must be at most 120 minutes (requested 121)."
+    }
+  }
+}

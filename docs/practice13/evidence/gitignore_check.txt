@@ -1,0 +1,9 @@
+.gitignore:20:.env	.env
+.gitignore:22:*.local	.env.local
+.gitignore:21:.env.*	.env.production
+.gitignore:12:*.log	debug.log
+.gitignore:6:coverage/	coverage/x
+.gitignore:3:dist/	dist/x
+.gitignore:2:node_modules/	node_modules/x
+.gitignore:27:secrets/	secrets/a
+.gitignore:23:*.pem	server.pem

@@ -1,0 +1,8 @@
+# Mutation check of Issue #2 tests, base commit bfa0f05, 2026-12-03 15:07:07 +05 (UTC+05:00)
+M1 | limit relaxed: duration > 120 -> duration > 121 | src/utils/validation.ts | KILLED | failing: R3 U1  | Tests 2 failed | 9 passed (11)
+M2 | limit tightened: duration > 120 -> duration >= 120 | src/utils/validation.ts | KILLED | failing: R2 U2  | Tests 2 failed | 9 passed (11)
+M3 | old message restored | src/utils/validation.ts | KILLED | failing: R3 U1  | Tests 2 failed | 9 passed (11)
+M4 | zero allowed: duration <= 0 -> duration < 0 | src/utils/validation.ts | KILLED | failing: R1  | Tests 1 failed | 10 passed (11)
+M5 | touching endpoints treated as overlap (< -> <=) | src/utils/availability.ts | KILLED | failing: R6  | Tests 1 failed | 10 passed (11)
+M6 | blocked check disabled | src/utils/availability.ts | KILLED | failing: R5  | Tests 1 failed | 10 passed (11)
+M7 | checker mutates bookings | src/utils/availability.ts | KILLED | failing: R2 R4 R6 R7 U3  | Tests 5 failed | 6 passed (11)

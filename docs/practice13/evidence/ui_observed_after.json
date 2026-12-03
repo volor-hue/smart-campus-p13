@@ -1,0 +1,30 @@
+{
+  "capturedAt": "2026-12-03T10:05:44.484Z",
+  "url": "http://127.0.0.1:4314/",
+  "observed": {
+    "after_121_desktop": {
+      "start": "11:30",
+      "duration": "121",
+      "reason": "reason code: duration_too_long",
+      "message": "Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less."
+    },
+    "after_121_mobile": {
+      "start": "11:30",
+      "duration": "121",
+      "reason": "reason code: duration_too_long",
+      "message": "Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less."
+    },
+    "after_120_desktop": {
+      "start": "11:30",
+      "duration": "120",
+      "reason": "reason code: available",
+      "message": "Room 101 is available from 11:30 to 13:30 (120 min)."
+    },
+    "after_0_desktop": {
+      "start": "11:30",
+      "duration": "0",
+      "reason": "reason code: invalid_duration",
+      "message": "Duration must be greater than 0 minutes."
+    }
+  }
+}

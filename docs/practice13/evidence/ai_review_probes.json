@@ -1,0 +1,37 @@
+{
+  "S1 html-like input \"121<script>\"": {
+    "available": false,
+    "reasonCode": "invalid_duration",
+    "message": "Duration must be a whole number of minutes."
+  },
+  "S1b input \" 121 \" (spaces)": {
+    "available": false,
+    "reasonCode": "duration_too_long",
+    "message": "Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less."
+  },
+  "S3 huge digits \"1000000000000000000000\"": {
+    "available": false,
+    "reasonCode": "duration_too_long",
+    "message": "Duration must be at most 120 minutes; you entered 1e+21. Please choose 120 minutes or less."
+  },
+  "S3b 400 digits": {
+    "available": false,
+    "reasonCode": "invalid_duration",
+    "message": "Duration must be a whole number of minutes."
+  },
+  "T-gap blocked + 121 (precedence)": {
+    "available": false,
+    "reasonCode": "duration_too_long",
+    "message": "Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less."
+  },
+  "T-gap negative \"-5\"": {
+    "available": false,
+    "reasonCode": "invalid_duration",
+    "message": "Duration must be greater than 0 minutes."
+  },
+  "T-gap \"121.0\"": {
+    "available": false,
+    "reasonCode": "invalid_duration",
+    "message": "Duration must be a whole number of minutes."
+  }
+}

@@ -1,0 +1,67 @@
+# Issue #2 regression tests (from fix/duration-feedback @ bfa0f05) run against the BASELINE source (main @ 8b506c9), in a temporary worktree
+# date: 2026-12-03 15:05:15 +05 (UTC+05:00)
+# command: npx vitest run --reporter=verbose src/utils/duration.regression.test.ts src/App.duration.test.tsx
+
+ RUN  v2.1.9 /tmp/p13_wt_main
+
+ ✓ src/utils/duration.regression.test.ts > Issue #2: duration boundary regression (AC2, AC6) > R1: duration 0 -> invalid_duration with a clear message
+ ✓ src/utils/duration.regression.test.ts > Issue #2: duration boundary regression (AC2, AC6) > R2: duration 120 (upper boundary) -> available 11:30-13:30
+ × src/utils/duration.regression.test.ts > Issue #2: duration boundary regression (AC2, AC6) > R3: duration 121 -> duration_too_long with the new specific message (Issue #1)
+   → expected { available: false, …(2) } to deeply equal { available: false, …(2) }
+ ✓ src/utils/duration.regression.test.ts > Issue #2: duration boundary regression (AC2, AC6) > R3b: duration 121 passed as a number gives the same result as the string "121"
+ ✓ src/utils/duration.regression.test.ts > Issue #2: retest of unchanged booking decisions (AC3, AC4, AC5) > R4: overlap 10:30 for 60 minutes -> unavailable (overlap)
+ ✓ src/utils/duration.regression.test.ts > Issue #2: retest of unchanged booking decisions (AC3, AC4, AC5) > R5: blocked room 11:30 for 60 minutes -> unavailable (blocked)
+ ✓ src/utils/duration.regression.test.ts > Issue #2: retest of unchanged booking decisions (AC3, AC4, AC5) > R6: adjacent 11:00 for 60 minutes (touches 10:00-11:00) -> available
+ ✓ src/utils/duration.regression.test.ts > Issue #2: retest of unchanged booking decisions (AC3, AC4, AC5) > R7: bookings stay unchanged after every check above
+ × src/App.duration.test.tsx > Issue #2: UI regression for duration feedback > U1: 121 minutes shows a Validation Error with the specific message
+   → expected 'Duration must be at most 120 minutes …' to be 'Duration must be at most 120 minutes;…' // Object.is equality
+ ✓ src/App.duration.test.tsx > Issue #2: UI regression for duration feedback > U2: 120 minutes is still Available
+ ✓ src/App.duration.test.tsx > Issue #2: UI regression for duration feedback > U3: the fictional booking fixture is unchanged after the UI checks
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.duration.test.tsx > Issue #2: UI regression for duration feedback > U1: 121 minutes shows a Validation Error with the specific message
+AssertionError: expected 'Duration must be at most 120 minutes …' to be 'Duration must be at most 120 minutes;…' // Object.is equality
+
+Expected: "Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less."
+Received: "Duration must be at most 120 minutes (requested 121)."
+
+ ❯ src/App.duration.test.tsx:23:55
+     21|     expect(within(badge).getByText('Validation Error')).toBeTruthy();
+     22|     expect(screen.getByTestId('reason-code').textContent).toBe('reason…
+     23|     expect(screen.getByTestId('message').textContent).toBe(
+       |                                                       ^
+     24|       'Duration must be at most 120 minutes; you entered 121. Please c…
+     25|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/utils/duration.regression.test.ts > Issue #2: duration boundary regression (AC2, AC6) > R3: duration 121 -> duration_too_long with the new specific message (Issue #1)
+AssertionError: expected { available: false, …(2) } to deeply equal { available: false, …(2) }
+
+- Expected
++ Received
+
+  Object {
+    "available": false,
+-   "message": "Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less.",
++   "message": "Duration must be at most 120 minutes (requested 121).",
+    "reasonCode": "duration_too_long",
+  }
+
+ ❯ src/utils/duration.regression.test.ts:39:20
+     37|   it('R3: duration 121 -> duration_too_long with the new specific mess…
+     38|     const result = run('11:30', '121');
+     39|     expect(result).toEqual({ available: false, reasonCode: 'duration_t…
+       |                    ^
+     40|     expect(result.message).toContain('120 minutes');
+     41|     expect(result.message).toContain('you entered 121');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 9 passed (11)
+   Start at  15:05:15
+   Duration  791ms (transform 90ms, setup 0ms, collect 207ms, tests 127ms, environment 236ms, prepare 313ms)
+
+# exit code: 1

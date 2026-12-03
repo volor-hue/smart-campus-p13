@@ -1,0 +1,38 @@
+To: b.azimkhanov@kbtu.kz
+Cc: {{TEAMMATE_EMAIL(S)}}   <- ⚠ PLACEHOLDER: group members' KBTU emails (slide 31 example puts the teammate in Cc)
+Subject: AI-Driven Software Engineering Practice #14, Lashbayev Nurbek, 24B031863
+
+Dear Professor Azimkhanov,
+
+Please find my submission for Practice #13 (Team Workflow and Collaboration: Git, issue tracking and code review).
+
+- Full name and ID: Lashbayev Nurbek, 24B031863
+- Class time and day: Thursday, 14:00–16:50
+
+Members of the team:
+- ID, full name, role (contribution), links to the reviewed PR and commits created
+- 24B031863, Lashbayev Nurbek, author (issues #1/#2, fix and tests, review responses), PR #3: https://github.com/volor-hue/smart-campus-p13/pull/3, commits: https://github.com/volor-hue/smart-campus-p13/commit/32a0205b53f559e7993e9dfcfc763624fecca7f9, https://github.com/volor-hue/smart-campus-p13/commit/bfa0f05ccef144de1f550fd792f29d27578f6038, https://github.com/volor-hue/smart-campus-p13/commit/8956e1bb9fbc2bf204e7e3ef0657ec7e3f04844b
+- 23B030393, Saparbek Bekzat, reviewer (human code review of PR #3, approved), reviewed PR: https://github.com/volor-hue/smart-campus-p13/pull/3#pullrequestreview-6168852923
+
+- AI tool name, version, model: Grok Bot v4.7 (AI assistant; also used as the simulated read-only AI reviewer)
+- Project link (live demo, publish option): {{LIVE_DEMO_URL}}   ⚠ PLACEHOLDER
+- Public repository (all source code, report, screenshots): https://github.com/volor-hue/smart-campus-p13
+- Repository name: smart-campus-p13
+- Baseline commit: 8b506c97e2ec3955856f2ed476f4ff18fce63efc (main); final commit: c5bc29b3ac518868dedd12851432279008234616 (merge commit of PR #3 on main; merged after approval by @Bekzat707)
+
+Attached (PDF only; no ZIP, no WinRAR, no OneDrive link):
+Practice13_Report_Lashbayev_24B031863.pdf, which contains:
+1) Repository name and baseline/final commit references, README and .gitignore check
+2) Two issues (#1 clearer feedback for duration > 120, #2 regression test for 121 minutes) with owners, labels and acceptance criteria, plus the issue list/board screenshot
+3) Feature branch fix/duration-feedback, the PR description and the human review evidence (comments, responses, decision)
+4) Test table with expected and observed results (baseline main and the branch), with test commands and outputs
+5) Before/after screenshots of the 121-minute validation message
+6) AI review log (security, performance and tests roles, each finding verified) and the background-agent safeguards plan
+7) Evidence matrix (issue -> branch -> commit -> PR -> reviewer -> test result), merge gate and final commit history
+8) Short reflection: what collaboration prevented or improved
+
+Completed by: 24B031863 Lashbayev Nurbek
+
+Kind regards,
+Lashbayev Nurbek
+24B031863

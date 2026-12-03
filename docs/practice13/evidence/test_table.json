@@ -1,0 +1,151 @@
+{
+  "summary": {
+    "baseline_main": {
+      "commit": "8b506c97e2ec3955856f2ed476f4ff18fce63efc",
+      "total": 81,
+      "passed": 81,
+      "failed": 0
+    },
+    "branch": {
+      "commit": "8956e1bb9fbc2bf204e7e3ef0657ec7e3f04844b",
+      "total": 94,
+      "passed": 94,
+      "failed": 0
+    },
+    "issue2_tests_on_baseline_source": {
+      "passed": 9,
+      "failed": 4,
+      "failing_ids": [
+        "R3",
+        "R8",
+        "U1",
+        "U4"
+      ]
+    },
+    "merged_main": {
+      "commit": "c5bc29b3ac518868dedd12851432279008234616",
+      "total": 94,
+      "passed": 94,
+      "failed": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "R1",
+      "input": "start 11:30, duration 0, not blocked",
+      "expected": "invalid_duration · \"Duration must be greater than 0 minutes.\"",
+      "observed_main": "invalid_duration · \"Duration must be greater than 0 minutes.\"",
+      "observed_branch": "invalid_duration · \"Duration must be greater than 0 minutes.\"",
+      "main": "passed",
+      "branch": "passed"
+    },
+    {
+      "id": "R2",
+      "input": "start 11:30, duration 120, not blocked",
+      "expected": "available · \"Room 101 is available from 11:30 to 13:30 (120 min).\"",
+      "observed_main": "available · \"Room 101 is available from 11:30 to 13:30 (120 min).\"",
+      "observed_branch": "available · \"Room 101 is available from 11:30 to 13:30 (120 min).\"",
+      "main": "passed",
+      "branch": "passed"
+    },
+    {
+      "id": "R3",
+      "input": "start 11:30, duration 121, not blocked",
+      "expected": "duration_too_long · \"Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less.\"",
+      "observed_main": "duration_too_long · \"Duration must be at most 120 minutes (requested 121).\"",
+      "observed_branch": "duration_too_long · \"Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less.\"",
+      "main": "failed",
+      "branch": "passed"
+    },
+    {
+      "id": "R4",
+      "input": "start 10:30, duration 60 (overlaps 10:00–11:00)",
+      "expected": "overlap · \"Requested interval 10:30–11:30 overlaps an existing booking 10:00–11:00.\"",
+      "observed_main": "overlap · \"Requested interval 10:30–11:30 overlaps an existing booking 10:00–11:00.\"",
+      "observed_branch": "overlap · \"Requested interval 10:30–11:30 overlaps an existing booking 10:00–11:00.\"",
+      "main": "passed",
+      "branch": "passed"
+    },
+    {
+      "id": "R5",
+      "input": "start 11:30, duration 60, room blocked",
+      "expected": "blocked · \"Room 101 is blocked and unavailable for any booking.\"",
+      "observed_main": "blocked · \"Room 101 is blocked and unavailable for any booking.\"",
+      "observed_branch": "blocked · \"Room 101 is blocked and unavailable for any booking.\"",
+      "main": "passed",
+      "branch": "passed"
+    },
+    {
+      "id": "R6",
+      "input": "start 11:00, duration 60 (adjacent to 10:00–11:00)",
+      "expected": "available · \"Room 101 is available from 11:00 to 12:00 (60 min).\"",
+      "observed_main": "available · \"Room 101 is available from 11:00 to 12:00 (60 min).\"",
+      "observed_branch": "available · \"Room 101 is available from 11:00 to 12:00 (60 min).\"",
+      "main": "passed",
+      "branch": "passed"
+    },
+    {
+      "id": "R3b",
+      "input": "duration 121 as number vs string \"121\"",
+      "expected": "identical results",
+      "observed_main": "identical (test passed)",
+      "observed_branch": "identical (test passed)",
+      "main": "passed",
+      "branch": "passed"
+    },
+    {
+      "id": "R7",
+      "input": "all of R1–R8 on one frozen bookings array",
+      "expected": "bookings still [{start:600,end:660}], same object",
+      "observed_main": "bookings after: [{\"start\": 600, \"end\": 660}]",
+      "observed_branch": "bookings after: [{\"start\": 600, \"end\": 660}]",
+      "main": "passed",
+      "branch": "passed"
+    },
+    {
+      "id": "R8",
+      "input": "start 11:30, duration 121, room blocked",
+      "expected": "duration_too_long · \"Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less.\" (validation runs before the blocked-room check)",
+      "observed_main": "duration_too_long · \"Duration must be at most 120 minutes (requested 121).\" (same reason code / order; old message)",
+      "observed_branch": "duration_too_long · \"Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less.\"",
+      "main": "failed",
+      "branch": "passed"
+    },
+    {
+      "id": "U1",
+      "input": "UI: 11:30, 121 min, Check Availability",
+      "expected": "Validation Error · duration_too_long · \"Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less.\"",
+      "observed_main": "reason code: duration_too_long · \"Duration must be at most 120 minutes (requested 121).\"",
+      "observed_branch": "reason code: duration_too_long · \"Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less.\"",
+      "main": "failed",
+      "branch": "passed"
+    },
+    {
+      "id": "U2",
+      "input": "UI: 11:30, 120 min",
+      "expected": "Available · \"Room 101 is available from 11:30 to 13:30 (120 min).\"",
+      "observed_main": "Available (U2 passed on baseline source)",
+      "observed_branch": "reason code: available · \"Room 101 is available from 11:30 to 13:30 (120 min).\"",
+      "main": "passed",
+      "branch": "passed"
+    },
+    {
+      "id": "U3",
+      "input": "UI: 121 min, then read EXISTING_BOOKINGS",
+      "expected": "fixture still [{start:600,end:660}]",
+      "observed_main": "unchanged (U3 passed)",
+      "observed_branch": "unchanged (U3 passed)",
+      "main": "passed",
+      "branch": "passed"
+    },
+    {
+      "id": "U4",
+      "input": "UI: 11:30, 121 min, room blocked, Check Availability",
+      "expected": "Validation Error · duration_too_long · \"Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less.\" (validation runs before the blocked-room check)",
+      "observed_main": "reason code: duration_too_long · \"Duration must be at most 120 minutes (requested 121).\"",
+      "observed_branch": "reason code: duration_too_long · \"Duration must be at most 120 minutes; you entered 121. Please choose 120 minutes or less.\"",
+      "main": "failed",
+      "branch": "passed"
+    }
+  ]
+}

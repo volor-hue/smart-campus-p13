@@ -1,0 +1,144 @@
+{
+  "_help": "Fill GitHub/review fields after pushing. null or \"\" = rendered as a red PLACEHOLDER box. Never put guessed values here.",
+  "REPO_NAME": "smart-campus-p13",
+  "REPO_URL": "https://github.com/volor-hue/smart-campus-p13",
+  "LIVE_DEMO_URL": null,
+  "ISSUE1_NUMBER": 1,
+  "ISSUE1_URL": "https://github.com/volor-hue/smart-campus-p13/issues/1",
+  "ISSUE2_NUMBER": 2,
+  "ISSUE2_URL": "https://github.com/volor-hue/smart-campus-p13/issues/2",
+  "ISSUE2_OWNER": "Lashbayev Nurbek (24B031863), @volor-hue",
+  "ISSUE_BOARD_SCREENSHOT": "/workspace/p13/screens/github_issues_final.png",
+  "PR_NUMBER": 3,
+  "PR_URL": "https://github.com/volor-hue/smart-campus-p13/pull/3",
+  "PR_CONVERSATION_SCREENSHOT": "/workspace/p13/screens/github_pr_merged_conversation.png",
+  "REMOTE_BASELINE_SHA": "8b506c97e2ec3955856f2ed476f4ff18fce63efc",
+  "REMOTE_FIX_SHA": "32a0205b53f559e7993e9dfcfc763624fecca7f9",
+  "REMOTE_TEST_SHA": "bfa0f05ccef144de1f550fd792f29d27578f6038",
+  "REVIEWER_NAME": "Saparbek Bekzat",
+  "REVIEWER_ID": "23B030393",
+  "REVIEWER_GITHUB": "Bekzat707",
+  "REVIEW_DECISION": "Approve (twice: on bfa0f05, then again on the final head 8956e1b)",
+  "REVIEW_JUSTIFICATION": "Approval 1 on bfa0f05 (2026-12-03 16:32, review 6168852923): \"The changes look good. The validation logic is clear, and the regression tests cover the main cases. I have a couple of minor suggestions, but I found no critical issues. Approved.\" Approval 2 on head 8956e1b (2026-12-03 16:50, repeated 16:51, reviews 6169164703 and 6169188457): \"The new R8 and U4 tests correctly cover the blocked room + 121 minutes scenario and confirm the validation order. The existing booking logic remains unchanged. The changes look good. Approved.\"",
+  "REVIEW_DATE": "2026-12-03 (approvals at 16:32, 16:50 and 16:51 Asia/Almaty, UTC+5)",
+  "REVIEW_COMMENTS": [
+    {
+      "file_line": "src/utils/common_cases.json:6",
+      "comment": "The changes look good. The validation logic is clear, and the regression tests cover the main cases. I have a couple of minor suggestions, but I found no critical issues. Approved.",
+      "response": "Thank you for the review and the approval, @Bekzat707. I have addressed your two suggestions as follows: the validation-order case (blocked room + 121 minutes) is now pinned by tests in 8956e1b, and the very large number formatting issue is tracked in follow-up issue #4 so this PR stays focused. Details are in the replies below.",
+      "change": "no change: summary"
+    },
+    {
+      "file_line": "src/utils/common_cases.json:6",
+      "comment": "The validation message is clearer now. However, very large numbers like 1e21 may still produce confusing output. Consider formatting or limiting the displayed value.\n",
+      "response": "Agreed. This is pre-existing behaviour on `main`: the same input already produced `requested 1e+21` in the baseline message. I am keeping this PR focused on the 121-minute wording, and I have opened issue #4 to format or cap very large duration values in the validation message: https://github.com/volor-hue/smart-campus-p13/issues/4",
+      "change": "issue #4"
+    },
+    {
+      "file_line": "src/utils/common_cases.json:6",
+      "comment": "Good job covering the main duration cases. It may also be useful to test a blocked room with 121 minutes to verify that the validation checks work in the correct order.",
+      "response": "Done in 8956e1b (https://github.com/volor-hue/smart-campus-p13/commit/8956e1bb9fbc2bf204e7e3ef0657ec7e3f04844b). I checked the current code first: `checkAvailability` runs `validateRequest` (including the duration limit) before the blocked-room check, so a blocked room with duration 121 is rejected as `duration_too_long`, not `blocked`. R8 in `src/utils/duration.regression.test.ts` (and UI test U4) asserts that order without changing any source. The full suite is now 94/94, with typecheck, lint and build still exiting 0.",
+      "change": "8956e1bb9fbc2bf204e7e3ef0657ec7e3f04844b"
+    }
+  ],
+  "_REVIEW_COMMENTS_format": [
+    {
+      "file_line": "src/utils/validation.ts:109",
+      "comment": "real reviewer text",
+      "response": "real author response",
+      "change": "commit SHA or 'no change: reason'"
+    }
+  ],
+  "MERGE_STATUS": "MERGED",
+  "_MERGE_STATUS_help": "e.g. 'MERGED' or 'NO MERGE: <blocker>'",
+  "MERGE_SHA": "c5bc29b3ac518868dedd12851432279008234616",
+  "FINAL_SHA": "c5bc29b3ac518868dedd12851432279008234616",
+  "FINAL_HISTORY_SCREENSHOT": "/workspace/p13/screens/github_commits_main.png",
+  "GROUP_MEMBERS": [
+    {
+      "id": "24B031863",
+      "name": "Lashbayev Nurbek",
+      "role": "author (issues #1/#2, fix and tests, review responses)",
+      "links": "https://github.com/volor-hue/smart-campus-p13/pull/3 ; https://github.com/volor-hue/smart-campus-p13/commit/32a0205b53f559e7993e9dfcfc763624fecca7f9 ; https://github.com/volor-hue/smart-campus-p13/commit/bfa0f05ccef144de1f550fd792f29d27578f6038 ; https://github.com/volor-hue/smart-campus-p13/commit/8956e1bb9fbc2bf204e7e3ef0657ec7e3f04844b"
+    },
+    {
+      "id": "23B030393",
+      "name": "Saparbek Bekzat",
+      "role": "reviewer (human code review of PR #3, approved)",
+      "links": "https://github.com/volor-hue/smart-campus-p13/pull/3#pullrequestreview-6168852923"
+    }
+  ],
+  "_GROUP_MEMBERS_format": [
+    {
+      "id": "24B031863",
+      "name": "Lashbayev Nurbek",
+      "role": "author of #1 fix and #2 tests",
+      "links": "PR URL, commit URLs"
+    }
+  ],
+  "REFLECTION_REVIEW_NOTE": "Facts from the real review: @Bekzat707 approved PR #3 on bfa0f05, left 3 inline comments, and after the follow-up commit 8956e1b approved the new head (2026-12-03, 16:50 and again 16:51 Asia/Almaty). His two suggestions led to R8/U4 (validation runs before the blocked-room check) and follow-up issue #4 (1e21 shown as 1e+21, pre-existing on main). The PR was then merged with a merge commit (c5bc29b), which keeps the fix and test commits in the history. Re-approval after the extra commit mattered: the approval on the old commit alone did not cover the code that was merged.",
+  "REMOTE_FOLLOWUP_SHA": "8956e1bb9fbc2bf204e7e3ef0657ec7e3f04844b",
+  "REVIEW_APPROVALS": [
+    {
+      "commit": "bfa0f05",
+      "submitted": "2026-12-03 16:32:52 (11:32:52Z)",
+      "url": "https://github.com/volor-hue/smart-campus-p13/pull/3#pullrequestreview-6168852923",
+      "text": "(approval without review text; the summary is in his inline comment 1 above)"
+    },
+    {
+      "commit": "8956e1b",
+      "submitted": "2026-12-03 16:50:07 (11:50:07Z)",
+      "url": "https://github.com/volor-hue/smart-campus-p13/pull/3#pullrequestreview-6169164703",
+      "text": "The new R8 and U4 tests correctly cover the blocked room + 121 minutes scenario and confirm the validation order. The existing booking logic remains unchanged. The changes look good. Approved."
+    },
+    {
+      "commit": "8956e1b",
+      "submitted": "2026-12-03 16:51:34 (11:51:34Z), repeated",
+      "url": "https://github.com/volor-hue/smart-campus-p13/pull/3#pullrequestreview-6169188457",
+      "text": "The new R8 and U4 tests correctly cover the blocked room + 121 minutes scenario and confirm the validation order. The existing booking logic remains unchanged. The changes look good. Approved."
+    }
+  ],
+  "ISSUE4_URL": "https://github.com/volor-hue/smart-campus-p13/issues/4",
+  "EXTRA_SCREENSHOTS": [
+    {
+      "path": "/workspace/p13/screens/github_pr_merged_approvals.png",
+      "caption": "PR #3 conversation: Bekzat707's inline comments 1 and 2 with the author's in-thread replies (https://github.com/volor-hue/smart-campus-p13/pull/3)"
+    },
+    {
+      "path": "/workspace/p13/screens/github_pr_merged_approvals_2.png",
+      "caption": "PR #3 conversation: commit 8956e1b, follow-up issue #4 linked, author's re-review request, Bekzat707 approves the new head (https://github.com/volor-hue/smart-campus-p13/pull/3)"
+    },
+    {
+      "path": "/workspace/p13/screens/github_pr_merged_end.png",
+      "caption": "PR #3 conversation: second approval text, 'volor-hue merged commit c5bc29b into main', 'Pull request successfully merged and closed' (https://github.com/volor-hue/smart-campus-p13/pull/3)"
+    },
+    {
+      "path": "/workspace/p13/screens/github_pr_files_final.png",
+      "caption": "PR #3 Files changed: 5 files with the review threads on common_cases.json line 6 (https://github.com/volor-hue/smart-campus-p13/pull/3/files)"
+    },
+    {
+      "path": "/workspace/p13/screens/github_pr_commits.png",
+      "caption": "PR #3 commits: 32a0205 (fix), bfa0f05 (tests), 8956e1b (review follow-up) (https://github.com/volor-hue/smart-campus-p13/pull/3/commits)"
+    },
+    {
+      "path": "/workspace/p13/screens/github_issue_1.png",
+      "caption": "Issue #1 as captured before the merge: assignee volor-hue, labels, acceptance criteria (status at capture time: In review; now closed) (https://github.com/volor-hue/smart-campus-p13/issues/1)"
+    },
+    {
+      "path": "/workspace/p13/screens/github_issue_2.png",
+      "caption": "Issue #2 as captured before the merge: assignee volor-hue, labels, acceptance criteria (status at capture time: In review; now closed) (https://github.com/volor-hue/smart-campus-p13/issues/2)"
+    },
+    {
+      "path": "/workspace/p13/screens/github_issue_4.png",
+      "caption": "Issue #4, follow-up from the review, assignee volor-hue, left open (https://github.com/volor-hue/smart-campus-p13/issues/4)"
+    },
+    {
+      "path": "/workspace/p13/screens/github_repo_home.png",
+      "caption": "Repository home on main (c5bc29b): Contributors sidebar shows only volor-hue (https://github.com/volor-hue/smart-campus-p13)"
+    },
+    {
+      "path": "/workspace/p13/screens/github_network_graph.png",
+      "caption": "Network graph: branch fix/duration-feedback merged into main (https://github.com/volor-hue/smart-campus-p13/network)"
+    }
+  ]
+}

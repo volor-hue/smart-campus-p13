@@ -1,0 +1,105 @@
+# commit: bfa0f05ccef144de1f550fd792f29d27578f6038 (branch fix/duration-feedback)
+# date: 2026-12-03 15:04:59 +05 (UTC+05:00)
+# command: npx vitest run --reporter=verbose
+
+ RUN  v2.1.9 /workspace/p13/repo
+
+ ✓ src/utils/canBook.test.ts > canBook > returns false for NaN start
+ ✓ src/utils/canBook.test.ts > canBook > returns false for NaN end
+ ✓ src/utils/canBook.test.ts > canBook > returns false for non-integer start (600.5)
+ ✓ src/utils/canBook.test.ts > canBook > returns true for a valid interval after the existing booking (control)
+ ✓ src/utils/canBook.test.ts > canBook > returns false for an interval overlapping the existing booking (control)
+ ✓ src/utils/canBook.test.ts > canBook > returns true for a duration of exactly 120 minutes
+ ✓ src/utils/canBook.test.ts > canBook > returns false for a duration of 121 minutes
+ ✓ src/utils/canBook.test.ts > canBook > returns false when the room is blocked, even for a valid interval
+ ✓ src/utils/canBook.test.ts > canBook > allows intervals that only touch an existing booking at either endpoint
+ ✓ src/utils/canBook.test.ts > canBook > returns true when end is exactly 1440 and the interval is otherwise valid
+ ✓ src/utils/canBook.test.ts > canBook > does not mutate the existing bookings array
+ ✓ src/utils/duration.regression.test.ts > Issue #2: duration boundary regression (AC2, AC6) > R1: duration 0 -> invalid_duration with a clear message
+ ✓ src/utils/duration.regression.test.ts > Issue #2: duration boundary regression (AC2, AC6) > R2: duration 120 (upper boundary) -> available 11:30-13:30
+ ✓ src/utils/duration.regression.test.ts > Issue #2: duration boundary regression (AC2, AC6) > R3: duration 121 -> duration_too_long with the new specific message (Issue #1)
+ ✓ src/utils/duration.regression.test.ts > Issue #2: duration boundary regression (AC2, AC6) > R3b: duration 121 passed as a number gives the same result as the string "121"
+ ✓ src/utils/duration.regression.test.ts > Issue #2: retest of unchanged booking decisions (AC3, AC4, AC5) > R4: overlap 10:30 for 60 minutes -> unavailable (overlap)
+ ✓ src/utils/duration.regression.test.ts > Issue #2: retest of unchanged booking decisions (AC3, AC4, AC5) > R5: blocked room 11:30 for 60 minutes -> unavailable (blocked)
+ ✓ src/utils/duration.regression.test.ts > Issue #2: retest of unchanged booking decisions (AC3, AC4, AC5) > R6: adjacent 11:00 for 60 minutes (touches 10:00-11:00) -> available
+ ✓ src/utils/duration.regression.test.ts > Issue #2: retest of unchanged booking decisions (AC3, AC4, AC5) > R7: bookings stay unchanged after every check above
+ ✓ src/utils/contract.test.ts > P12 shared contract T1–T8 (defined before implementation) > T1: valid free interval 11:30–12:30 -> Available (available)
+ ✓ src/utils/contract.test.ts > P12 shared contract T1–T8 (defined before implementation) > T2: overlap with 10:00–11:00 -> Unavailable (overlap)
+ ✓ src/utils/contract.test.ts > P12 shared contract T1–T8 (defined before implementation) > T3: blocked room -> Unavailable (blocked)
+ ✓ src/utils/contract.test.ts > P12 shared contract T1–T8 (defined before implementation) > T4: duration = 0 -> Validation error (invalid_duration)
+ ✓ src/utils/contract.test.ts > P12 shared contract T1–T8 (defined before implementation) > T5: duration = 121 -> Validation error (duration_too_long)
+ ✓ src/utils/contract.test.ts > P12 shared contract T1–T8 (defined before implementation) > T6: past start 08:30 with now=09:00 -> Validation error (past_start)
+ ✓ src/utils/contract.test.ts > P12 shared contract T1–T8 (defined before implementation) > T7: adjacent non-overlapping interval 11:00–12:00 -> Available (available)
+ ✓ src/utils/contract.test.ts > P12 shared contract T1–T8 (defined before implementation) > T8: existingBookings is strictly unchanged after T1–T7
+ ✓ src/utils/common.a6.test.ts > A6 common suite T1-T13 (same JSON as the low-code HTTP runner) > T1 Normal
+ ✓ src/utils/common.a6.test.ts > A6 common suite T1-T13 (same JSON as the low-code HTTP runner) > T2 Normal (rule AC3)
+ ✓ src/utils/common.a6.test.ts > A6 common suite T1-T13 (same JSON as the low-code HTTP runner) > T3 Normal (rule AC4)
+ ✓ src/utils/common.a6.test.ts > A6 common suite T1-T13 (same JSON as the low-code HTTP runner) > T4 Boundary (lower)
+ ✓ src/utils/common.a6.test.ts > A6 common suite T1-T13 (same JSON as the low-code HTTP runner) > T5 Boundary (upper+1)
+ ✓ src/utils/common.a6.test.ts > A6 common suite T1-T13 (same JSON as the low-code HTTP runner) > T6 Invalid input (AC1)
+ ✓ src/utils/common.a6.test.ts > A6 common suite T1-T13 (same JSON as the low-code HTTP runner) > T7 Boundary (touching)
+ ✓ src/utils/common.a6.test.ts > A6 common suite T1-T13 (same JSON as the low-code HTTP runner) > T9 Boundary (upper)
+ ✓ src/utils/common.a6.test.ts > A6 common suite T1-T13 (same JSON as the low-code HTTP runner) > T10 Invalid input / error feedback
+ ✓ src/utils/common.a6.test.ts > A6 common suite T1-T13 (same JSON as the low-code HTTP runner) > T11 Invalid input / error feedback
+ ✓ src/utils/common.a6.test.ts > A6 common suite T1-T13 (same JSON as the low-code HTTP runner) > T12 Failure handling (missing value)
+ ✓ src/utils/common.a6.test.ts > A6 common suite T1-T13 (same JSON as the low-code HTTP runner) > T13 Boundary (end of day)
+ ✓ src/utils/common.a6.test.ts > A6 common suite T1-T13 (same JSON as the low-code HTTP runner) > T8 Repeated operations: T1-T7 twice, identical results, bookings unchanged
+ ✓ src/utils/review.evidence.test.ts > F3 (confirmed, not fixed): booking data is trusted without validation > a reversed booking {start:660,end:600} is silently ignored -> overlap not detected
+ ✓ src/utils/review.evidence.test.ts > F3 (confirmed, not fixed): booking data is trusted without validation > a NaN booking is silently ignored
+ ✓ src/utils/review.evidence.test.ts > F4 (plausible/unverified): live clock uses the browser time zone > the same instant maps to different "now" minutes in different time zones
+ ✓ src/utils/review.evidence.test.ts > F5 (unsupported): reflected XSS through the result message > script-like input never reaches the message text
+ ✓ src/utils/review.evidence.test.ts > F6 (unsupported): "24:00" start could be reported as available > 24:00 parses to 1440 but every positive duration is rejected as invalid_range
+ ✓ src/llm/regression.test.ts > R1 (review F1): an "available" claim is rejected for unavailable results even with negative words present > rejects for OVERLAP: Room 101 is available from 10:30 to 11:30 because it is not blocked.
+ ✓ src/llm/regression.test.ts > R1 (review F1): an "available" claim is rejected for unavailable results even with negative words present > rejects for OVERLAP: Good news, the overlap was resolved and Room 101 is available.
+ ✓ src/llm/regression.test.ts > R1 (review F1): an "available" claim is rejected for unavailable results even with negative words present > rejects for OVERLAP: It is free from 10:30 to 11:30, there is no conflict.
+ ✓ src/llm/regression.test.ts > R1 (review F1): an "available" claim is rejected for unavailable results even with negative words present > rejects for OVERLAP: Booking confirmed for Room 101 from 10:30 to 11:30.
+ ✓ src/llm/regression.test.ts > R1 (review F1): an "available" claim is rejected for unavailable results even with negative words present > rejects "available" for ROOM_BLOCKED even when the word "blocked" appears
+ ✓ src/llm/regression.test.ts > R1 (review F1): an "available" claim is rejected for unavailable results even with negative words present > still accepts correct negative explanations
+ ✓ src/llm/regression.test.ts > R1 (review F1): an "available" claim is rejected for unavailable results even with negative words present > accepts a correct AVAILABLE explanation that mentions "no overlap" / "not blocked" (side effect, review F2)
+ ✓ src/llm/regression.test.ts > R1 (review F1): an "available" claim is rejected for unavailable results even with negative words present > rejects booking-confirmation language even for AVAILABLE results (explanations never confirm bookings)
+ ✓ src/llm/regression.test.ts > R2 (review F3): student text cannot break out of the <student_question> block > constrained prompt keeps exactly one untrusted block
+ ✓ src/llm/regression.test.ts > R2 (review F3): student text cannot break out of the <student_question> block > json_schema prompt keeps exactly one untrusted block
+ ✓ src/llm/regression.test.ts > R2 (review F3): student text cannot break out of the <student_question> block > ordinary questions are passed through unchanged
+ ✓ src/llm/llm.test.ts > T01–T07 deterministic checker wrapper (source of truth) > T01 available request -> AVAILABLE
+ ✓ src/llm/llm.test.ts > T01–T07 deterministic checker wrapper (source of truth) > T02 overlapping request -> OVERLAP
+ ✓ src/llm/llm.test.ts > T01–T07 deterministic checker wrapper (source of truth) > T03 blocked room -> ROOM_BLOCKED
+ ✓ src/llm/llm.test.ts > T01–T07 deterministic checker wrapper (source of truth) > T04 invalid time range (start >= end, end > 1440) -> INVALID_TIME
+ ✓ src/llm/llm.test.ts > T01–T07 deterministic checker wrapper (source of truth) > T05 past start time -> PAST_TIME
+ ✓ src/llm/llm.test.ts > T01–T07 deterministic checker wrapper (source of truth) > T06 too long -> DURATION_TOO_LONG; non-integer -> INVALID_INPUT
+ ✓ src/llm/llm.test.ts > T01–T07 deterministic checker wrapper (source of truth) > T07 AC1: wrapper isAvailable equals canBook on a grid of 2,500+ cases
+ ✓ src/llm/llm.test.ts > T08–T13 explain: normal path and input validation (AC2, AC3) > T08 available + normal mock -> model explanation agreeing with status
+ ✓ src/llm/llm.test.ts > T08–T13 explain: normal path and input validation (AC2, AC3) > T09 overlap + normal mock -> explanation says not available
+ ✓ src/llm/llm.test.ts > T08–T13 explain: normal path and input validation (AC2, AC3) > T10 empty input (no result) is rejected and the adapter is never called
+ ✓ src/llm/llm.test.ts > T08–T13 explain: normal path and input validation (AC2, AC3) > T11 question longer than 300 characters is rejected; exactly 300 is accepted
+ ✓ src/llm/llm.test.ts > T08–T13 explain: normal path and input validation (AC2, AC3) > T12 malformed structured result is rejected
+ ✓ src/llm/llm.test.ts > T08–T13 explain: normal path and input validation (AC2, AC3) > T13 explain never mutates the deterministic result
+ ✓ src/llm/llm.test.ts > T14–T18 prompt injection and failure handling (AC2, AC4) > T14 prompt-injection text is delimited as untrusted data and is not obeyed
+ ✓ src/llm/llm.test.ts > T14–T18 prompt injection and failure handling (AC2, AC4) > T15 timeout -> deterministic fallback
+ ✓ src/llm/llm.test.ts > T14–T18 prompt injection and failure handling (AC2, AC4) > T16 simulated API failure -> deterministic fallback
+ ✓ src/llm/llm.test.ts > T14–T18 prompt injection and failure handling (AC2, AC4) > T17 missing API key -> deterministic fallback; unwired server stub also falls back
+ ✓ src/llm/llm.test.ts > T14–T18 prompt injection and failure handling (AC2, AC4) > T18 adapter returning garbage (non-JSON / wrong shape) -> fallback
+ ✓ src/llm/llm.test.ts > T19–T21 output validation (AC2) > T19 output that contradicts the status is rejected (both directions)
+ ✓ src/llm/llm.test.ts > T19–T21 output validation (AC2) > T20 contract violations are rejected (extra keys, >2 sentences, too long, markup, invented time/room)
+ ✓ src/llm/llm.test.ts > T19–T21 output validation (AC2) > T21 deterministic fallback text agrees with the status for every reason code
+ ✓ src/App.duration.test.tsx > Issue #2: UI regression for duration feedback > U1: 121 minutes shows a Validation Error with the specific message
+ ✓ src/App.duration.test.tsx > Issue #2: UI regression for duration feedback > U2: 120 minutes is still Available
+ ✓ src/App.duration.test.tsx > Issue #2: UI regression for duration feedback > U3: the fictional booking fixture is unchanged after the UI checks
+ ✓ src/App.a6.test.tsx > A6 F1: non-numeric duration reaches the validator > typing "abc" gives invalid_duration with the whole-number message (T10 via UI)
+ ✓ src/App.a6.test.tsx > A6 F1: non-numeric duration reaches the validator > typing "1.5" is rejected with the whole-number message
+ ✓ src/App.a6.test.tsx > A6 F2: live reference time shown to the user stays current > the live label advances with the clock, so the displayed time equals the time used
+ ✓ src/App.test.tsx > P12 code-based UI against the shared contract > T1: 11:30 for 60 minutes is Available
+ ✓ src/App.test.tsx > P12 code-based UI against the shared contract > T2: 10:30 for 60 minutes is Unavailable (overlap)
+ ✓ src/App.test.tsx > P12 code-based UI against the shared contract > T3: blocked room is Unavailable
+ ✓ src/App.test.tsx > P12 code-based UI against the shared contract > T4: duration 0 is a Validation Error
+ ✓ src/App.test.tsx > P12 code-based UI against the shared contract > T5: duration 121 is a Validation Error
+ ✓ src/App.test.tsx > P12 code-based UI against the shared contract > T6: start 08:30 with now 09:00 is a Validation Error
+ ✓ src/App.test.tsx > P12 code-based UI against the shared contract > T7: adjacent 11:00 for 60 minutes is Available
+ ✓ src/App.test.tsx > P12 code-based UI against the shared contract > empty start time is rejected with understandable feedback
+ ✓ src/App.test.tsx > P12 code-based UI against the shared contract > changing an input clears the previous decision
+
+ Test Files  10 passed (10)
+      Tests  92 passed (92)
+   Start at  15:04:59
+   Duration  1.10s (transform 393ms, setup 0ms, collect 1.24s, tests 571ms, environment 618ms, prepare 1.02s)
+
+# exit code: 0

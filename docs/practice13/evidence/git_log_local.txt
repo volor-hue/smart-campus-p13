@@ -1,0 +1,7 @@
+*   c5bc29b3ac518868dedd12851432279008234616 Lashbayev Nurbek <322629810+volor-hue@users.noreply.github.com> | Lashbayev Nurbek <322629810+volor-hue@users.noreply.github.com> | 2026-12-03 16:53:23 +0500 | Merge pull request #3 from volor-hue/fix/duration-feedback
+|\  
+| * 8956e1bb9fbc2bf204e7e3ef0657ec7e3f04844b Lashbayev Nurbek <322629810+volor-hue@users.noreply.github.com> | Lashbayev Nurbek <322629810+volor-hue@users.noreply.github.com> | 2026-12-03 16:39:24 +0500 | test: pin validation order for blocked room + 121 minutes (#2)
+| * bfa0f05ccef144de1f550fd792f29d27578f6038 Lashbayev Nurbek <322629810+volor-hue@users.noreply.github.com> | Lashbayev Nurbek <322629810+volor-hue@users.noreply.github.com> | 2026-12-03 15:04:51 +0500 | test: regression for 121-minute duration (#2)
+| * 32a0205b53f559e7993e9dfcfc763624fecca7f9 Lashbayev Nurbek <322629810+volor-hue@users.noreply.github.com> | Lashbayev Nurbek <322629810+volor-hue@users.noreply.github.com> | 2026-12-03 15:03:51 +0500 | fix: clearer feedback for duration over 120 minutes (#1)
+|/  
+* 8b506c97e2ec3955856f2ed476f4ff18fce63efc Lashbayev Nurbek <322629810+volor-hue@users.noreply.github.com> | Lashbayev Nurbek <322629810+volor-hue@users.noreply.github.com> | 2026-12-03 15:02:46 +0500 | chore: baseline Smart Campus availability checker (A6 final, 81 tests)
